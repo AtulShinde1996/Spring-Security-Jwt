@@ -1,0 +1,235 @@
+⭐ JWT Learning Roadmap (Beginner → Advanced)
+🟩 STEP 1 — Understand Basics of Authentication & Authorization
+
+Before JWT, learn the basics:
+
+✔ Authentication
+
+User identity verification
+
+Example: login with username/password
+
+✔ Authorization
+
+Permission check
+
+Example: only ADMIN can access /admin API
+
+📌 This is the foundation of Spring Security.
+===================================================================================
+
+🟩 STEP 2 — Learn What JWT Is
+
+Understand JWT structure:
+
+HEADER.PAYLOAD.SIGNATURE
+
+
+Learn:
+
+Access Token
+
+Refresh Token
+
+Expiry
+
+Secret key
+
+Public/Private signing (HS256 vs RS256)
+=====================================================================================
+
+🟩 STEP 3 — Learn How JWT Works (Flow)
+
+Study the JWT workflow:
+
+1. User sends username/password  
+2. Server validates  
+3. Server creates JWT  
+4. User stores JWT  
+5. User sends token in each request  
+6. Server validates JWT  
+7. Server returns data
+
+
+This flow is very important.
+
+=================================================================================
+🟩 STEP 4 — Learn Spring Security Fundamentals
+
+Before JWT coding, learn basic Spring Security:
+
+Learn these 6 topics:
+
+SecurityFilterChain
+
+UserDetailsService
+
+PasswordEncoder (BCrypt)
+
+AuthenticationManager
+
+Permit vs Protected API
+
+Filter (OncePerRequestFilter) → Very important for JWT
+=====================================================================================
+
+🟩 STEP 5 — Implement JWT in Spring Boot (Hands-On)
+
+Now start coding:
+
+✔ Step 1: Add Dependencies
+
+spring-boot-starter-security
+
+spring-boot-starter-web
+
+jjwt / auth0
+
+✔ Step 2: Create User Model & UserDetails
+
+Create User table
+
+Create UserDetails implementation
+
+✔ Step 3: Create Login API
+
+Accept username/password
+
+Validate user
+
+Generate JWT
+
+✔ Step 4: Create JWT Utility Class
+
+generateToken()
+
+validateToken()
+
+extractUsername()
+
+✔ Step 5: Create JWT Filter
+
+Extend OncePerRequestFilter
+
+Read token from Header
+
+Validate token
+
+Set Authentication
+
+✔ Step 6: Configure SecurityFilterChain
+
+Allow /auth/login
+
+Protect /api/**
+
+✔ Step 7: Test using POSTMAN
+
+Use:
+
+Authorization: Bearer <your_token>
+========================================================================================
+
+
+🟩 STEP 6 — Learn Refresh Tokens (Intermediate)
+
+Why refresh tokens?
+
+Access token expires quickly
+
+Refresh token renews it
+
+Learn:
+
+Separate refresh token API
+
+Long expiry for refresh
+
+Short expiry for access token
+
+========================================================================================
+🟩 STEP 7 — Add Role-Based Security
+
+Learn how to protect APIs based on roles:
+
+/admin/** → ADMIN only
+/user/** → USER + ADMIN
+
+
+Use:
+
+@PreAuthorize
+
+.hasRole("ADMIN")
+
+.hasAuthority("ROLE_ADMIN")
+=====================================================================================
+
+🟩 STEP 8 — JWT Best Practices (Advanced)
+
+Learn advanced topics:
+
+✔ Token Blacklisting
+✔ Token Revocation / Logout
+✔ Signing JWT with RSA keys
+✔ Using Cookies instead of Headers
+✔ Preventing XSS / CSRF attacks
+✔ Storing JWT in Redis (for logout / revocation)
+====================================================================================
+
+
+🟩 STEP 9 — JWT in Microservices
+
+If using microservices, learn:
+
+API Gateway verifies token
+
+Gateway forwards claims
+
+No session required
+
+Each service is stateless
+======================================================================================
+
+
+🟩 STEP 10 — Build Real Projects
+
+Build these 3 projects:
+
+🔹 Project 1 — Basic JWT Login System
+
+Register
+
+Login
+
+Protected user profile
+
+Roles
+
+🔹 Project 2 — JWT + Refresh Token
+
+Access token
+
+Refresh token
+
+Logout
+
+🔹 Project 3 — JWT in Microservices
+
+API gateway
+
+2 microservices
+
+Role-based access
+
+
+--------------------------------------------------
+Project Structuer
+
+A production security module contains:
+
+1️⃣ SecurityConfig → SecurityFilterChain
+2️⃣ JwtAuthenticationFilter → Read + Validate JWT
+3️⃣ JwtService → Generate + Verify token
+4️⃣ UserDetailsService → Load users from DB
+5️⃣ AuthenticationController → Login & create JWT

@@ -1,0 +1,136 @@
+🟩 JWT Authentication Flow (Step-by-Step)
+---------------------------------------------------------------------------------
+1️⃣ User sends username & password
+
+📤 What happens
+
+Client (Postman / Browser / Mobile App) sends credentials to the server.
+
+Usually via a POST request.
+
+Example
+
+POST /login
+{
+  "username": "atul",
+  "password": "password123"
+}
+
+
+👉 At this point, no JWT exists.
+---------------------------------------------------------------------------------------
+
+
+2️⃣ Server validates credentials
+
+🔐 What server does
+
+Spring Security:
+
+Loads user using UserDetailsService
+
+Encodes password using PasswordEncoder
+
+Compares credentials
+
+If invalid
+❌ Return 401 Unauthorized
+
+If valid
+✅ Proceed to create JWT
+----------------------------------------------------------------------
+
+
+3️⃣ Server creates JWT
+
+🪙 JWT = Digitally signed token
+
+The server generates a token containing:
+
+Header → algorithm + token type
+
+Payload → username, roles, expiry
+
+Signature → secret key
+
+Example Payload
+
+{
+  "sub": "atul",
+  "roles": ["USER"],
+  "iat": 1700000000,
+  "exp": 1700003600
+}
+
+👉 Token is signed using a secret key (important for security).
+-------------------------------------------------------------------------------
+
+4️⃣ User stores JWT
+
+📦 Client stores token
+
+Browser → localStorage / sessionStorage
+
+Mobile App → Secure storage
+
+Postman → Environment variable
+
+Response from server
+
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9..."
+}
+
+
+⚠️ Server does NOT store JWT
+→ Stateless authentication
+-------------------------------------------------------------------------------------
+
+5️⃣ User sends JWT in every request
+
+📤 How token is sent
+
+Inside HTTP Header
+
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+
+✔ Every protected API request must include this header.
+-----------------------------------------------------------------------------
+
+6️⃣ Server validates JWT
+
+🛡 What server checks
+
+Token signature (using secret key)
+
+Token expiry
+
+Username & roles inside token
+
+Spring Security does this via
+
+OncePerRequestFilter
+
+Custom JwtAuthenticationFilter
+
+❌ Invalid / expired token → 401 Unauthorized
+✅ Valid token → request allowed
+-----------------------------------------------------------------------------
+
+7️⃣ Server returns requested data
+
+📥 Final step
+
+Controller method executes
+
+Data is returned to user
+
+{
+  "id": 1,
+  "name": "Atul",
+  "role": "USER"
+}
+
+🔁 JWT Flow in One Line
+
+Login once → get token → send token every time → server verifies → access data
